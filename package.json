@@ -1,0 +1,24 @@
+{
+  "name": "cnwenf-blog",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "astro build && pagefind --site dist && node tests/check.mjs",
+    "dev": "astro dev",
+    "preview": "astro preview"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^6.4.8",
+    "pagefind": "^1.6.0",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8"
+  }
+}

@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import {posts,home} from '../../blog'
+export function getStaticPaths(){return posts.map(post=>({params:{lang:post.lang,slug:post.slug},props:{post}}))}
+const {post}=Astro.props
+const {lang,Content}=post
+---
+<Layout lang={lang} post={post}>
+  <article data-pagefind-body>
+    <a href={home(lang)}>← {lang==='zh'?'全部文章':'All articles'}</a>
+    <h1 data-pagefind-meta="title">{post.title}</h1>
+    <time datetime={post.date}>{post.date}</time>
+    <Content/>
+  </article>
+</Layout>

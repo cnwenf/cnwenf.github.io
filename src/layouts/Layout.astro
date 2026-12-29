@@ -1,0 +1,48 @@
+---
+import '@fontsource-variable/inter'
+import '@fontsource/ibm-plex-mono/latin-400.css'
+import '../styles/blog.css'
+import {home,posts} from '../blog'
+const {lang,post}=Astro.props
+const zh=lang==='zh', other=zh?'en':'zh'
+const label=zh?'工程笔记':'Engineering Notes'
+const title=(post?.title||label)+' · cnwenf'
+const description=post?.description||(zh?'cnwenf 的个人技术博客，记录 AI 基础设施、Linux 与分布式系统。':'Notes by cnwenf on AI infrastructure, Linux and distributed systems.')
+const canonical=new URL(Astro.url.pathname,Astro.site)
+const alternative=post?posts.find(p=>p.lang===other&&p.slug===post.slug)?.url:home(other)
+const schema=post?{'@type':'BlogPosting',headline:post.title,datePublished:post.date,description,url:canonical,author:{'@type':'Person',name:'cnwenf',url:'https://github.com/cnwenf'}}:{'@type':'Blog',name:title,url:canonical,description}
+---
+<!doctype html>
+<html lang={zh?'zh-CN':'en'}>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:type" content={post?'article':'website'}/>
+  <meta property="og:url" content={canonical}/>
+  <link rel="canonical" href={canonical}/>
+  <link rel="icon" href="/favicon.svg"/>
+  <link rel="alternate" hreflang={zh?'zh-CN':'en'} href={canonical}/>
+  {alternative&&<link rel="alternate" hreflang={zh?'en':'zh-CN'} href={new URL(alternative,Astro.site)}/>}
+  <link rel="alternate" type="application/rss+xml" href={'/'+lang+'/rss.xml'} title={title}/>
+  <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}/>
+</head>
+<body>
+  <header class="flex items-center justify-between">
+    <a class="brand flex items-center gap-2.5" href={home(lang)}><img src="/favicon.svg" width="32" height="32" alt=""/>cnwenf</a>
+    <nav class="flex items-center gap-5 sm:gap-8">
+      <a href={home(lang)+'#posts'}>{zh?'文章':'Articles'}</a>
+      <a href="https://github.com/cnwenf">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="language" lang={zh?'en':'zh-CN'} href={alternative||home(other)}>{zh?'English':'中文'}</a>
+    </nav>
+  </header>
+  <main><slot/></main>
+  <footer class="flex items-center justify-between">
+    <span>© {new Date().getFullYear()} cnwenf</span>
+    <a class="flex items-center gap-2" href={'/'+lang+'/rss.xml'}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle fill="currentColor" cx="2.5" cy="13.5" r=".8"/><path d="M2 8a6 6 0 0 1 6 6M2 2a12 12 0 0 1 12 12"/></svg>RSS</a>
+  </footer>
+</body>
+</html>

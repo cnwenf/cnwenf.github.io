@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" fill="none">
+ <defs>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#b9c7e3"/></pattern>
+  <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 0v4" stroke="#275ee3" stroke-width=".7"/></pattern>
+  <g id="plate" stroke="#2053d8" stroke-linejoin="round" stroke-width="1.25">
+   <path fill="#eff5ff" d="m220 0 125 62-125 62L95 62Z"/>
+   <path fill="white" d="m95 62 125 62v13L95 75Z"/>
+   <path fill="url(#lines)" d="m220 124 125-62v13l-125 62Z"/>
+   <path d="m110 76 21 10m5 2 9 5" stroke-width="3"/>
+   <path d="m220 10 105 52-105 52-105-52Z" stroke-dasharray="2 4"/>
+  </g>
+  <path id="cross" d="M-5 0H5M0-5V5" stroke="#688bd9"/>
+ </defs>
+ <rect width="440" height="320" fill="url(#grid)"/>
+ <use href="#cross" x="33" y="33"/><use href="#cross" x="401" y="33"/><use href="#cross" x="401" y="289"/><use href="#cross" x="33" y="289"/>
+ <path d="M220 10v293M95 80v142M345 80v142M60 202l120 60M380 202l-120 60" stroke="#4072df" stroke-dasharray="3 4"/>
+ <use href="#plate" y="145"/><use href="#plate" y="96"/>
+ <g stroke="#164ee5" stroke-linejoin="round" stroke-width="1.3">
+  <path d="m95 109 125-62 125 62v14l-125 62-125-62Z" fill="#153ebf"/>
+  <path d="m95 109 125-62 125 62-125 62Z" fill="#245cff"/>
+  <path d="m95 109 125 62v14L95 123Z" fill="#759aff"/>
+  <g stroke="#fff" stroke-width="1.8"><path d="m220 72 75 37-75 37-75-37Z"/><path d="m220 82 54 27-54 27-54-27Z"/><path d="m178 92-12-6m27-1-12-6m27-1-12-6m66 54 12 6m-27 1 12 6m-27 1 12 6M178 126l-12 6m27 1-12 6m27 1-12 6m66-54 12-6m-27-1 12-6m-27-1 12-6"/></g>
+ </g>
+ <path d="M303 88h49l21-21h28M137 202H80l-20 20H33" stroke="#4474e9"/>
+ <circle cx="303" cy="88" r="3" fill="white"/><circle cx="137" cy="202" r="3" fill="#2053d8"/>
+ <g font-family="monospace" font-size="10" fill="#184bd8"><text x="369" y="59">0x01</text><text x="33" y="237">0x03</text></g>
+</svg>
