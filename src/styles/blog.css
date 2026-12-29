@@ -48,3 +48,36 @@ article td,article th{padding:8px 14px;border:1px solid var(--line)}
  h2{font-size:21px}input{width:100px}kbd{display:none}
  .empty{padding:44px 0}article{font-size:16px}
 }
+
+.with-toc{display:grid;grid-template-columns:minmax(0,730px) minmax(230px,1fr);gap:clamp(36px,6vw,78px);align-items:start;margin:60px 0}
+.with-toc article{grid-area:1/1;min-width:0;margin:0;width:100%}
+article :is(h1,h2,h3,h4,h5,h6)[id]{scroll-margin-top:76px}
+article h1[id]{font-size:clamp(25px,2.5vw,32px);margin:1.8em 0 .6em}
+.toc{grid-area:1/2;position:sticky;top:24px;z-index:1;justify-self:end;width:100%;max-height:calc(100svh - 48px);overflow:auto;overflow-wrap:anywhere}
+.toc button{display:flex;align-items:center;justify-content:space-between;width:100%;position:sticky;top:0;background:#fcfdff;font-weight:650;cursor:pointer;padding:6px 0}
+.toc button:hover{color:var(--accent)}
+.toc svg,.toc button[aria-expanded=false]+div{display:none}
+.toc button::after{content:'+';color:var(--muted)}
+.toc button[aria-expanded=true]::after{content:'−'}
+.toc div{margin-top:10px;border-left:1px solid var(--line);color:var(--muted);font-weight:400}
+.toc a{display:block;margin-left:-1px;padding:7px 0 7px 16px;border-left:2px solid transparent;text-wrap:balance}
+.toc a[aria-current]{color:var(--accent);border-color:currentColor;font-weight:600}
+@media(max-width:960px){
+ .with-toc{grid-template-columns:minmax(0,1fr) min(26vw,230px);gap:3.2vw;margin:36px 0}
+ .toc{font-size:13px}
+ .toc a{padding:6px 0 6px 11px}
+}
+@media(max-width:599px){
+ /* 目录展开时向左浮在正文上方，跳转前后正文宽度和锚点位置都不变。 */
+ .with-toc{grid-template-columns:minmax(0,1fr) 36px;gap:10px;margin-right:calc(4px - 5.5vw)}
+ .toc{top:12px;max-height:calc(100svh - 24px)}
+ .toc:has([aria-expanded=true]){width:min(310px,88vw);background:#fcfdff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 26px #14203b1c;padding:0 14px 12px}
+ .toc button{min-height:38px}
+ .toc button:not([aria-expanded=true]){justify-content:center;color:var(--accent)}
+ .toc button:not([aria-expanded=true]) svg{display:block}
+ .toc button:not([aria-expanded=true])::after,.toc:not(:has([aria-expanded=true])) span{display:none}
+ .toc button:not([aria-expanded=true])+div{display:block;margin:0}
+ .toc button:not([aria-expanded=true])+div a{padding:8px 0;text-align:center;font:12px/1.6 var(--mono)}
+ .toc button:not([aria-expanded=true])+div a::before{content:attr(data-index)}
+}
+article h1[data-pagefind-meta]{text-wrap:balance}

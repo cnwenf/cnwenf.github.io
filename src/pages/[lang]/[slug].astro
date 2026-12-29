@@ -3,13 +3,80 @@ import Layout from '../../layouts/Layout.astro'
 import {posts,home} from '../../blog'
 export function getStaticPaths(){return posts.map(post=>({params:{lang:post.lang,slug:post.slug},props:{post}}))}
 const {post}=Astro.props
-const {lang,Content}=post
+const {lang,Content,headings}=post
+// 兼容从一级或二级标题起笔的文章，只列主章节，避免长文的小节挤满侧栏。
+const depth=Math.min(...headings.map(h=>h.depth))
+const sections=headings.filter(h=>h.depth===depth)
+const label=lang==='zh'?'本文目录':'On this page'
 ---
 <Layout lang={lang} post={post}>
-  <article data-pagefind-body>
-    <a href={home(lang)}>← {lang==='zh'?'全部文章':'All articles'}</a>
-    <h1 data-pagefind-meta="title">{post.title}</h1>
-    <time datetime={post.date}>{post.date}</time>
-    <Content/>
-  </article>
+  <div class:list={{'with-toc':sections.length>0}}>
+    {sections.length>0 && (
+      <nav class="toc" aria-label={label}>
+        <button type="button" aria-label={label} aria-controls="toc-links">
+          <span>{label}</span>
+          <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M2 4h2m2 0h10M2 9h2m2 0h10M2 14h2m2 0h10"/>
+          </svg>
+        </button>
+        <div id="toc-links">
+          {sections.map((h,i)=><a href={'#'+h.slug} aria-label={h.text} title={h.text} data-index={String(i+1).padStart(2,'0')}><span>{h.text}</span></a>)}
+        </div>
+      </nav>
+    )}
+    <article data-pagefind-body>
+      <a href={home(lang)}>← {lang==='zh'?'全部文章':'All articles'}</a>
+      <h1 data-pagefind-meta="title">{post.title}</h1>
+      <time datetime={post.date}>{post.date}</time>
+      <Content/>
+    </article>
+  </div>
+  <script is:inline>
+    const toc = document.querySelector('.toc')
+    if (toc) {
+      // 分屏仍展示章节标题，窄屏只收起文字，保留同一组可跳转的章节编号。
+      const compact = matchMedia('(max-width: 599px)')
+      const button = toc.querySelector('button')
+      const expand = yes => button.setAttribute('aria-expanded', String(yes))
+      const resize = () => expand(!compact.matches)
+      resize()
+      compact.addEventListener('change', resize)
+      button.addEventListener('click', () => expand(button.getAttribute('aria-expanded') !== 'true'))
+      const links = [...toc.querySelectorAll('a')]
+      const headings = links.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+      document.addEventListener('click', e => {
+        if (compact.matches && (!toc.contains(e.target) || e.target.closest('a'))) expand(false)
+      })
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && compact.matches && button.getAttribute('aria-expanded') === 'true') {
+          expand(false)
+          button.focus({preventScroll:true})
+        }
+      })
+      let current
+      function revealCurrent() {
+        // 窗口变矮或目录展开后，只滚动目录，避免把正文也带走。
+        if (!current) {
+          toc.scrollTop = 0
+        } else if (current.offsetTop < toc.scrollTop + button.offsetHeight ||
+                   current.offsetTop + current.offsetHeight > toc.scrollTop + toc.clientHeight) {
+          toc.scrollTop = current.offsetTop - toc.clientHeight / 2
+        }
+      }
+      function highlight() {
+        // 锚点滚动后标题会留出顶栏高度，阅读位置也按相同偏移判断。
+        const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1
+        const active = atEnd ? links.at(-1) : links[headings.findLastIndex(h => h.getBoundingClientRect().top <= 84)]
+        if (active === current) return
+        current?.removeAttribute('aria-current')
+        active?.setAttribute('aria-current','location')
+        current = active
+        revealCurrent()
+      }
+      highlight()
+      new ResizeObserver(revealCurrent).observe(toc)
+      addEventListener('scroll', highlight, {passive:true})
+      addEventListener('resize', highlight)
+    }
+  </script>
 </Layout>
