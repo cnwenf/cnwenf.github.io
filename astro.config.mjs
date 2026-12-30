@@ -6,5 +6,9 @@ export default defineConfig({
   site:'https://cnwenf.github.io',
   integrations:[sitemap()],
   vite:{plugins:[tailwindcss()]},
-  markdown:{shikiConfig:{theme:'github-dark'}}
+  // 预生成两套语法颜色，读者切换外观时只需重新应用 CSS。
+  markdown:{shikiConfig:{
+    themes:{light:'github-light-default',dark:'github-dark-default'},
+    defaultColor:false
+  }}
 })

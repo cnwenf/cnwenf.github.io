@@ -859,25 +859,7 @@ Linux 内核源码中可以直接看到这条链路。
 
 依次点击下面的按钮。蓝色表示已经缓存在内存里的页，星号标出发生修改的页。
 
-<style>
-.page-lab{margin:1.8em 0;padding:clamp(12px,3vw,26px);background:#f3f7ff;border:1px solid #d4e1fb;border-radius:14px;font:14px/1.65 'Inter Variable','PingFang SC',sans-serif;color:#243758}
-.page-lab .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.page-lab strong{display:block;color:#1743b0;font-weight:650}
-.page-lab .row{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px auto 0;max-width:360px;text-align:center}
-.page-lab .row span{border:1px solid #d3def4;background:white;border-radius:5px;padding:6px 1px;font-size:13px}
-.page-lab .row .resident{background:#d7e5ff;color:#163caa;border-color:#4876ea;font-weight:bold}
-</style><div id="page-lab" class="page-lab" role="group" aria-label="文件级共享交互演示">
-<style>
-.page-lab .controls{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}
-.page-lab button{border:1px solid #a8b9dd;border-radius:7px;padding:7px 12px;background:white;cursor:pointer;font:inherit}
-.page-lab button.next{background:#164ee5;color:white;border-color:#164ee5}
-.page-lab button:disabled{opacity:.5;cursor:default}
-.page-lab .object-row{display:flex;gap:12px;align-items:center;margin:12px 0}
-.page-lab .object-row .row{margin:0;flex:1;max-width:none}
-.page-lab [hidden]{display:none}
-.page-lab output{display:block;min-height:3.4em}
-.page-lab .summary{border-top:1px solid #ceddfb;margin-top:12px;padding-top:12px}
-</style>
+<div id="page-lab" class="page-lab" role="group" aria-label="文件级共享交互演示">
 <div class="pair"><strong id="ref-a">模板 A → 对象 X</strong><strong id="ref-b">模板 B → 对象 X</strong></div>
 <div class="object-row">对象 X<div class="row" id="pages-x"><span>页 0</span><span>页 1</span><span>页 2</span><span>页 3</span></div></div>
 <div class="object-row" id="object-y" hidden>对象 Y<div class="row" id="pages-y"><span>页 0</span><span>页 1</span><span>页 2</span><span>页 3*</span></div></div>

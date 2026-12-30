@@ -1,6 +1,22 @@
 @import "tailwindcss";
-:root{--ink:#14203b;--accent:#164ee5;--line:#dce2ec;--muted:#56657e;--mono:'IBM Plex Mono',monospace}
-body{color:var(--ink);background:#fcfdff;margin:auto;width:min(1072px,89%);min-height:100svh;display:flex;flex-direction:column;font:16px/1.6 'Inter Variable','PingFang SC','Microsoft YaHei',sans-serif}
+/* 正文、表单和两篇文章的交互图共用浏览器的颜色偏好。 */
+:root{
+ color-scheme:light dark;
+ --canvas:#fcfdff;--surface:white;--ink:#14203b;--muted:#56657e;--line:#dce2ec;
+ --accent:#164ee5;--inline:#edf2fb;--panel:#f4f7ff;--control-line:#b0bfda;
+ --file-fill:#dbe8ff;--copy-fill:#ffe4cb;--copy:#ae4f0e;--rail:#7888a4;
+ --mono:'IBM Plex Mono',monospace
+}
+.astro-code,.astro-code span{color:var(--shiki-light)}
+@media (prefers-color-scheme:dark){
+ :root{
+  --canvas:#111419;--surface:#1c222c;--ink:#e5eaf2;--muted:#a6b2c5;--line:#333c49;
+  --accent:#8fb5ff;--inline:#232d3e;--panel:#171e29;--control-line:#53637c;
+  --file-fill:#233d64;--copy-fill:#51331f;--copy:#ffb578;--rail:#8599b8
+ }
+ .astro-code,.astro-code span{color:var(--shiki-dark)}
+}
+body{color:var(--ink);background:var(--canvas);margin:auto;width:min(1072px,89%);min-height:100svh;display:flex;flex-direction:column;font:16px/1.6 'Inter Variable','PingFang SC','Microsoft YaHei',sans-serif}
 main{flex:1}
 a:hover{color:var(--accent)}
 header{height:86px;border-bottom:1px solid var(--line)}
@@ -16,9 +32,10 @@ h1 span{color:var(--accent);margin-left:3px}
 .intro{font-size:18px;color:var(--muted);line-height:1.8;max-width:440px;text-wrap:pretty}
 h2{font-size:24px;letter-spacing:-.03em;font-weight:650}
 small{vertical-align:top;margin-left:7px;font-size:12px;color:var(--accent)}
-.search{color:var(--muted);padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:white;font-size:14px}
+.search{color:var(--muted);padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:14px}
 .search:focus-within{outline:2px solid var(--accent)}
-input{width:150px;outline:none}
+input{width:150px;outline:none;color:var(--ink)}
+input::placeholder{color:var(--muted)}
 kbd{padding:0 6px;border:1px solid var(--line);border-radius:4px}
 .empty{text-align:center;padding:51px 0;color:var(--muted);font-size:15px}
 .entry{display:grid;grid-template-columns:128px 1fr auto;align-items:baseline;border-bottom:1px solid var(--line);padding:22px 0}
@@ -36,8 +53,9 @@ article ul{list-style:disc;padding-left:1.5em}
 article ol{list-style:decimal;padding-left:1.5em}
 article blockquote{border-left:3px solid var(--accent);padding-left:1.25em;color:var(--muted)}
 article code{font:400 .88em/1.65 var(--mono)}
-article :not(pre)>code{background:#edf2fb;padding:2px 4px;border-radius:3px}
-article pre{padding:18px;border-radius:8px;overflow:auto}
+article :not(pre)>code{background:var(--inline);padding:2px 4px;border-radius:3px}
+article pre{padding:18px;border-radius:8px;overflow:auto;background:var(--panel)}
+article hr{border-color:var(--line)}
 article table{display:block;overflow:auto}
 article td,article th{padding:8px 14px;border:1px solid var(--line)}
 @media(max-width:740px){
@@ -55,7 +73,7 @@ article td,article th{padding:8px 14px;border:1px solid var(--line)}
 article :is(h1,h2,h3,h4,h5,h6)[id]{scroll-margin-top:76px}
 article h1[id]{font-size:clamp(25px,2.5vw,32px);margin:1.8em 0 .6em}
 .toc{grid-area:1/2;position:sticky;top:24px;z-index:1;justify-self:end;width:100%;max-height:calc(100svh - 48px);overflow:auto;overflow-wrap:anywhere}
-.toc button{display:flex;align-items:center;justify-content:space-between;width:100%;position:sticky;top:0;background:#fcfdff;font-weight:650;cursor:pointer;padding:6px 0}
+.toc button{display:flex;align-items:center;justify-content:space-between;width:100%;position:sticky;top:0;background:var(--canvas);font-weight:650;cursor:pointer;padding:6px 0}
 .toc button:hover{color:var(--accent)}
 .toc svg,.toc button[aria-expanded=false]+div{display:none}
 .toc button::after{content:'+';color:var(--muted)}
@@ -72,7 +90,7 @@ article h1[id]{font-size:clamp(25px,2.5vw,32px);margin:1.8em 0 .6em}
  /* 目录展开时向左浮在正文上方，跳转前后正文宽度和锚点位置都不变。 */
  .with-toc{grid-template-columns:minmax(0,1fr) 36px;gap:10px;margin-right:calc(4px - 5.5vw)}
  .toc{top:12px;max-height:calc(100svh - 24px)}
- .toc:has([aria-expanded=true]){width:min(310px,88vw);background:#fcfdff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 26px #14203b1c;padding:0 14px 12px}
+ .toc:has([aria-expanded=true]){width:min(310px,88vw);background:var(--canvas);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 26px #0002;padding:0 14px 12px}
  .toc button{min-height:38px}
  .toc button:not([aria-expanded=true]){justify-content:center;color:var(--accent)}
  .toc button:not([aria-expanded=true]) svg{display:block}
@@ -83,23 +101,39 @@ article h1[id]{font-size:clamp(25px,2.5vw,32px);margin:1.8em 0 .6em}
 }
 article h1[data-pagefind-meta]{text-wrap:balance}
 
+/* 文件缓存与写时复制的中英文演示共用同一套颜色和操作状态。 */
+.page-lab,#cow-lab:not(:empty){margin:1.8em 0;padding:clamp(10px,2vw,22px);border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums}
+.page-lab button,#cow-lab button{border:1px solid var(--control-line);border-radius:8px;background:var(--surface);cursor:pointer}
+.page-lab button:enabled:hover,#cow-lab button:hover{border-color:var(--accent)}
+.page-lab button.next,#cow-lab button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.page-lab .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.page-lab strong{color:var(--accent);font-weight:650}
+.page-lab .row{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;flex:1;text-align:center}
+.page-lab .row span{border:1px solid var(--line);background:var(--surface);border-radius:5px;padding:6px 1px;font-size:13px}
+.page-lab .row .resident{background:var(--file-fill);color:var(--ink);border-color:var(--accent);font-weight:bold}
+.page-lab .controls{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}
+.page-lab button{padding:7px 12px}
+.page-lab button:disabled{color:var(--muted);border-color:var(--line);background:transparent;cursor:default}
+.page-lab .object-row{display:flex;gap:12px;align-items:center;margin:12px 0}
+.page-lab [hidden]{display:none}
+.page-lab output{display:block;min-height:3.4em}
+.page-lab .summary{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+
 /* 同一个物理页槽位在写入后分成两列，其他页和正文不随步骤移动。 */
-#cow-lab:not(:empty){--base:var(--accent);--copy:#b45413;--rail:#8796b0;container-type:inline-size;margin:1.8em 0;padding:clamp(10px,2vw,22px);border:1px solid var(--line);border-radius:14px;background:#f5f8ff;font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums}
+#cow-lab{--base:var(--accent);container-type:inline-size}
 #cow-lab .offset,#cow-lab .vp span{font-size:12px;color:var(--muted)}
 #cow-lab .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 18px}
-#cow-lab button{padding:8px 1px;border:1px solid #b7c6df;border-radius:8px;background:white;cursor:pointer;font-size:13px}
-#cow-lab button:hover{border-color:var(--base)}
-#cow-lab button[aria-pressed=true]{background:var(--base);border-color:var(--base);color:white}
+#cow-lab button{padding:8px 1px;font-size:13px}
 #cow-lab .lane{display:grid;grid-template-columns:1fr 1fr 2fr 1fr;gap:5px}
 #cow-lab .cap,#cow-lab .note{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;margin:7px 0}
 #cow-lab .vp,#cow-lab .frame{display:grid;place-content:center;text-align:center;border-radius:7px;font-size:13px}
-#cow-lab .vp{background:white;padding:5px 0;border:1px solid var(--line)}
+#cow-lab .vp{background:var(--surface);padding:5px 0;border:1px solid var(--line)}
 #cow-lab .vp.watch{border-color:var(--base)}
 #cow-lab .vp.changed{border-color:var(--copy)}
 #cow-lab .pair{display:flex;gap:4px}
-#cow-lab .frame{min-height:56px;flex:1;background:#dbe8ff;font-family:var(--mono)}
+#cow-lab .frame{min-height:56px;flex:1;background:var(--file-fill);font-family:var(--mono)}
 #cow-lab .frame span{font:12px/1.5 system-ui,sans-serif}
-#cow-lab .frame.alt{background:#ffe4cb}
+#cow-lab .frame.alt{background:var(--copy-fill)}
 #cow-lab .frame[hidden]{display:none}
 #cow-lab .band{display:block;width:100%;height:34px}
 #cow-lab .note{font-size:13px;padding-top:12px;margin:14px 0 0;border-top:1px solid var(--line)}
