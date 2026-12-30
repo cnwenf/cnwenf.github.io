@@ -27,11 +27,17 @@ export const series=languages.flatMap(lang=>Object.entries(topics).map(([topic,l
     modified:latest(items),url:'/'+lang+'/series/'+topic+'/'}
 }).filter(s=>s.items.length))
 
-export const profiles=languages.map(lang=>({
-  lang,kind:'about',slug:'about',url:about(lang),modified:'2026-12-30',
-  title:lang==='zh'?'关于 cnwenf':'About cnwenf',
-  description:lang==='zh'?'程序员、投资者、儿子、父亲。':'Programmer, investor, son, and father.'
-}))
+export const profiles=languages.map(lang=>{
+  const zh=lang==='zh'
+  const bio=zh
+    ?['写代码，也做投资。','当儿子是老手，当爸爸还在学。']
+    :['I write code and invest.','Lifelong son. Still learning to be Dad.']
+  return {
+    lang,kind:'about',slug:'about',url:about(lang),modified:'2026-12-30',
+    title:zh?'关于 cnwenf':'About cnwenf',
+    bio,description:bio.join(zh?'':' ')
+  }
+})
 export const homes=languages.map(lang=>({
   lang,kind:'home',slug:'index',url:home(lang),modified:latest(posts.filter(p=>p.lang===lang)),
   title:lang==='zh'?'工程笔记':'Engineering Notes',
