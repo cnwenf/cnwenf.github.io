@@ -1,5 +1,5 @@
 ---
-title: "深入理解 AI 沙箱存储：从 Linux 文件系统到 EROFS 与 ComposeFS"
+title: "深入理解 AI 沙箱模板镜像共享：从 Linux 文件系统到 EROFS 与 ComposeFS"
 description: "如何让一台物理服务器承载更多的 AI 沙箱？从 Linux 文件系统到 EROFS 与 ComposeFS，理解沙箱如何共享磁盘空间和物理内存。"
 date: "2026-12-29"
 ---
