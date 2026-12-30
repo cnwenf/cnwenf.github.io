@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="320" viewBox="0 0 440 320" fill="none">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#b9c7e3"/>
+    </pattern>
+    <g id="term">
+      <rect width="162" height="153" rx="14" stroke-width="1.8" fill="white"/>
+      <path d="M0 37H162" stroke-width="1.5"/>
+      <g fill="currentColor" stroke="none">
+        <circle cx="16" cy="19" r="3"/><circle cx="27" cy="19" r="3"/><circle cx="38" cy="19" r="3"/>
+      </g>
+      <path d="M18 59l6 6-6 6m11 1h8M18 98l6 6-6 6m11 1h8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="currentColor" stroke="none" font-family="Notes" font-size="19">
+        <text x="49" y="72">PID 2</text>
+        <text x="49" y="111">:8080</text>
+      </g>
+      <path d="M18 133h124" opacity=".36" stroke-width="2" stroke-dasharray="3 4"/>
+    </g>
+  </defs>
+  <rect width="440" height="320" fill="url(#dots)"/>
+  <path d="M119 192v38m202-38v38" stroke="#6487d1" stroke-width="2" stroke-dasharray="5 4"/>
+  <use href="#term" x="38" y="39" color="#164ee5" stroke="#164ee5"/>
+  <use href="#term" x="240" y="39" color="#ae4f0e" stroke="#c56320"/>
+  <rect x="38" y="230" width="364" height="52" rx="11" fill="#e5edff" stroke="#3664cf" stroke-width="1.7"/>
+  <g font-family="Notes" font-size="18" text-anchor="middle" fill="#1743b0">
+    <text x="174" y="65">A</text>
+    <text x="376" y="65" fill="#a9450f">B</text>
+    <text x="220" y="263">Linux</text>
+  </g>
+  <g fill="#3568da"><circle cx="119" cy="230" r="4"/><circle cx="321" cy="230" r="4"/></g>
+</svg>
