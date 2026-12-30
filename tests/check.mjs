@@ -9,7 +9,9 @@ for(const [path,lang] of [['index.html','zh-CN'],['en/index.html','en']]){
   assert(!html.includes('id="page-views"'))
   for(const [,link] of html.matchAll(/class="entry" href="([^"]+)"/g)){
     const article=read(link.slice(1)+'index.html')
-    assert(article.includes('id="page-views" hidden'),link)
+    const label=lang==='zh-CN'?'阅读量':'Views'
+    assert(article.includes('id="page-views" hidden title="'+label+'"'),link)
+    assert(article.includes('role="img" aria-label="'+label+'"'),link)
     assert(article.includes('rel="canonical" href="https://cnwenf.github.io'+link+'"'),link)
   }
   for(const [,link] of html.matchAll(/(?:href|src)="(\/[^"#]*)/g)){

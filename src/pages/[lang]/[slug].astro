@@ -8,6 +8,7 @@ const {lang,Content,headings}=post
 const depth=Math.min(...headings.map(h=>h.depth))
 const sections=headings.filter(h=>h.depth===depth)
 const label=lang==='zh'?'本文目录':'On this page'
+const viewLabel=lang==='zh'?'阅读量':'Views'
 ---
 <Layout lang={lang} post={post}>
   <div class:list={{'with-toc':sections.length>0}}>
@@ -29,7 +30,12 @@ const label=lang==='zh'?'本文目录':'On this page'
       <h1 data-pagefind-meta="title">{post.title}</h1>
       <div class="post-meta" data-pagefind-ignore>
         <time datetime={post.date}>{post.date}</time>
-        <span id="page-views" hidden></span>
+        <span id="page-views" hidden title={viewLabel}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" role="img" aria-label={viewLabel}>
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </span>
       </div>
       <Content/>
     </article>
@@ -51,10 +57,9 @@ const label=lang==='zh'?'本文目录':'On this page'
       const {status, data} = await response.json()
       const count = data?.page_pv
       if (status !== 'success' || !Number.isSafeInteger(count) || count < 0) return
-      const lang = document.documentElement.lang
-      const number = count.toLocaleString(lang)
       const views = document.getElementById('page-views')!
-      views.textContent = lang === 'zh-CN' ? `阅读 ${number}` : `${number} ${count === 1 ? 'view' : 'views'}`
+      // 计数成功后一起显示图标和数字，避免请求失败时留下空图标。
+      views.append(count.toLocaleString(document.documentElement.lang))
       views.hidden = false
     }
     // 预渲染的页面等到读者打开再统计。请求失败时保留日期，重试可能重复计数。
