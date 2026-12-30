@@ -11,6 +11,6 @@ const lang=page.lang,zh=lang==='zh'
   <section class="guide profile">
     <a class="back" href={home(lang)}>← {zh?'全部文章':'All articles'}</a>
     <h1>{page.title}</h1>
-    <p>{page.bio[0]}<br/>{page.bio[1]}</p>
+    <p>{page.description}</p>
   </section>
 </Layout>
