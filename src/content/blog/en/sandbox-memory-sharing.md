@@ -1,10 +1,10 @@
 ---
 title: "How sandboxes share memory: From Linux virtual memory to copy-on-write"
-description: "Do 100 sandboxes running the same Python model need 100 copies in RAM? Follow one byte through Linux page tables, mmap, copy-on-write and memory snapshots."
+description: "Follow a byte through Linux mmap and copy-on-write to see why file mappings across 12 OpenSandbox instances totaled 192 MiB of RSS but only about 16 MiB of PSS."
 date: "2026-12-30"
 ---
 
-In [the previous article](/en/sandbox-storage-composefs/), we looked at how AI sandboxes can share files across template images.
+We previously traced [how sandboxes share files across template images](/en/sandbox-storage-composefs/).
 
 With ComposeFS, EROFS and OverlayFS, even 100 different templates can share one copy of identical Python and PyTorch files on disk. They can also reuse the same pages in the host's file cache.
 

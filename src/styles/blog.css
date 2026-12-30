@@ -55,8 +55,9 @@ article h1{font-size:clamp(32px,4vw,48px);line-height:1.28;letter-spacing:-.025e
 .post-meta{display:flex;align-items:center;flex-wrap:wrap;gap:0 16px;margin-bottom:40px}
 #page-views:not([hidden]){display:inline-flex;align-items:center;gap:5px}
 article :is(p,pre,ul,ol,blockquote,table){margin:1.15em 0}
-article h2,article h3{font-weight:700;margin:1.75em 0 .5em;line-height:1.4}
-article h3{font-size:21px}
+article :is(h2,h3,h4,h5,h6){font-weight:700;margin:1.75em 0 .5em;line-height:1.4}
+article h3{font-size:23px}
+article h4{font-size:21px}
 article ul{list-style:disc;padding-left:1.5em}
 article ol{list-style:decimal;padding-left:1.5em}
 article blockquote{border-left:3px solid var(--accent);padding-left:1.25em;color:var(--muted)}
@@ -83,7 +84,7 @@ article td,article th{padding:8px 14px;border:1px solid var(--line)}
 .with-toc{display:grid;grid-template-columns:minmax(0,730px) minmax(230px,1fr);gap:clamp(36px,6vw,78px);align-items:start;margin:60px 0}
 .with-toc article{grid-area:1/1;min-width:0;margin:0;width:100%}
 article :is(h1,h2,h3,h4,h5,h6)[id]{scroll-margin-top:76px}
-article h1[id]{font-size:clamp(25px,2.5vw,32px);margin:1.8em 0 .6em}
+article h2[id]{font-size:clamp(25px,2.5vw,32px);margin:1.8em 0 .6em}
 .toc{grid-area:1/2;position:sticky;top:24px;z-index:1;justify-self:end;width:100%;max-height:calc(100svh - 48px);overflow:auto;overflow-wrap:anywhere}
 .toc button{display:flex;align-items:center;justify-content:space-between;width:100%;position:sticky;top:0;background:var(--canvas);font-weight:650;cursor:pointer;padding:6px 0}
 .toc button:hover{color:var(--accent)}
@@ -112,6 +113,32 @@ article h1[id]{font-size:clamp(25px,2.5vw,32px);margin:1.8em 0 .6em}
  .toc button:not([aria-expanded=true])+div a::before{content:attr(data-index)}
 }
 article h1[data-pagefind-meta]{text-wrap:balance}
+:lang(zh) article h1[data-pagefind-meta]{word-break:keep-all}
+.series-link,.back,.profile a{color:var(--accent)}
+.series-link{display:inline-flex;gap:8px;margin-top:18px;font-weight:550}
+.series-link:hover,.back:hover,.profile a:hover,.trail a:hover,.post-meta a:hover,.reading a:hover{text-decoration:underline}
+.guide{max-width:760px;margin:clamp(36px,6vw,72px) auto;font-size:clamp(16px,1.8vw,18px);line-height:1.85}
+.guide h1{margin:32px 0 22px;letter-spacing:-.035em;font-size:clamp(36px,5vw,60px)}
+.guide p{margin:.85em 0;text-wrap:pretty}
+.guide:not(.profile) p{color:var(--muted)}
+.chapters{margin-top:36px}
+.chapters li{border-top:1px solid var(--line)}
+.chapters a{display:flex;gap:clamp(14px,3vw,30px);align-items:baseline;padding:28px 0}
+.chapters span{font:15px var(--mono);color:var(--accent)}
+.chapters h2{font-size:clamp(20px,2vw,22px);line-height:1.45;letter-spacing:-.02em;text-wrap:balance}
+.chapters p{font-size:16px;margin:10px 0 0}
+.trail{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px;font-size:16px}
+.trail a+a{border-left:1px solid var(--line);padding-left:14px}
+.trail a,.reading a,.post-meta a{color:inherit;text-decoration:none}
+.trail,.reading span{color:var(--muted)}
+.trail a:hover,.post-meta a:hover,.reading a:hover{color:var(--accent)}
+.reading{margin-top:3em;border-top:1px solid var(--line)}
+.reading a{display:flex;align-items:baseline;gap:16px;font-size:17px;font-weight:550;line-height:1.55;padding:18px 0;border-bottom:1px solid var(--line)}
+.reading span{font-size:13px;min-width:62px;font-weight:400}
+@media(max-width:599px){
+ .reading a{display:grid;gap:4px;font-size:16px}
+}
+.post-meta{row-gap:6px}
 
 /* 文件缓存与写时复制的中英文演示共用同一套颜色和操作状态。 */
 .page-lab,#cow-lab:not(:empty){margin:1.8em 0;padding:clamp(10px,2vw,22px);border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums}

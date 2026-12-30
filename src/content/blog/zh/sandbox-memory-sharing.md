@@ -1,10 +1,10 @@
 ---
 title: "深入理解沙箱内存共享：从 Linux 虚拟内存到 Copy-on-Write"
-description: "100 个沙箱都加载同一份模型，要消耗 100 份物理内存吗？跟着一次读写，理解 Linux 页表、缺页异常、mmap、写时复制与内存快照。"
+description: "100 个沙箱加载同一份模型，要占用 100 份内存吗？从 Linux mmap 和写时复制讲起，解释 OpenSandbox 实测中，12 个沙箱的目标文件映射为何 RSS 合计 192 MiB，PSS 合计却只有约 16 MiB。"
 date: "2026-12-30"
 ---
 
-[上一篇文章](/zh/sandbox-storage-composefs/)，我们研究了沙箱模板镜像共享。
+在[沙箱模板镜像共享](/zh/sandbox-storage-composefs/)一文里，我们研究了不同模板如何复用同一份文件。
 
 通过 ComposeFS、EROFS 和 OverlayFS，即使 100 个沙箱使用不同的模板，只要里面包含相同的 Python、PyTorch 等文件，就有机会共享同一份磁盘数据和文件页缓存。
 

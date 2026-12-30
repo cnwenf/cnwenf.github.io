@@ -1,0 +1,27 @@
+---
+import Layout from '../../../layouts/Layout.astro'
+import {series,home} from '../../../blog'
+export function getStaticPaths(){
+  return series.map(page=>({params:{lang:page.lang,topic:page.topic},props:{page}}))
+}
+const {page}=Astro.props
+const {lang,items}=page
+---
+<Layout lang={lang} page={page}>
+  <section class="guide">
+    <a class="back" href={home(lang)}>← {lang==='zh'?'全部文章':'All articles'}</a>
+    <h1>{page.title}</h1>
+    <p>{page.description}</p>
+    <ol class="chapters">
+      {items.map((post,index)=><li>
+        <a href={post.url}>
+          <span>{String(index+1).padStart(2,'0')}</span>
+          <div>
+            <h2>{post.title}</h2>
+            <p>{post.description}</p>
+          </div>
+        </a>
+      </li>)}
+    </ol>
+  </section>
+</Layout>

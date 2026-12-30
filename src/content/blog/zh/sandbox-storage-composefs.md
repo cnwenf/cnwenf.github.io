@@ -1,7 +1,8 @@
 ---
 title: "深入理解沙箱模板镜像共享：从 Linux 文件系统到 EROFS 与 ComposeFS"
-description: "如何让一台物理服务器承载更多的沙箱？从 Linux 文件系统到 EROFS 与 ComposeFS，理解沙箱如何共享磁盘空间和物理内存。"
+description: "100 个沙箱模板都装了 Python，磁盘上要存几份？跟踪一次文件读取，看 EROFS 和 ComposeFS 如何跨镜像层复用文件，以及只改一个字节为什么也会影响页缓存。"
 date: "2026-12-29"
+updated: "2026-12-30"
 ---
 
 在开发 [OpenSandbox](https://github.com/OpenSandbox-Labs/OpenSandbox) 的过程中，我一直在思考一个问题，如何让一台物理服务器承载更多的 AI 沙箱？

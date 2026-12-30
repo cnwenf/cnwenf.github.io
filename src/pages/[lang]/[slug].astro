@@ -1,16 +1,18 @@
 ---
 import Layout from '../../layouts/Layout.astro'
-import {posts,home} from '../../blog'
+import {posts,home,about,readingOrder} from '../../blog'
 export function getStaticPaths(){return posts.map(post=>({params:{lang:post.lang,slug:post.slug},props:{post}}))}
 const {post}=Astro.props
 const {lang,Content,headings}=post
+const zh=lang==='zh'
+const {group,prev,next,related}=readingOrder(post)
 // 兼容从一级或二级标题起笔的文章，只列主章节，避免长文的小节挤满侧栏。
 const depth=Math.min(...headings.map(h=>h.depth))
 const sections=headings.filter(h=>h.depth===depth)
 const label=lang==='zh'?'本文目录':'On this page'
 const viewLabel=lang==='zh'?'阅读量':'Views'
 ---
-<Layout lang={lang} post={post}>
+<Layout lang={lang} page={post}>
   <div class:list={{'with-toc':sections.length>0}}>
     {sections.length>0 && (
       <nav class="toc" aria-label={label}>
@@ -26,7 +28,10 @@ const viewLabel=lang==='zh'?'阅读量':'Views'
       </nav>
     )}
     <article data-pagefind-body>
-      <a href={home(lang)}>← {lang==='zh'?'全部文章':'All articles'}</a>
+      <div class="trail" data-pagefind-ignore>
+        <a href={home(lang)}>← {zh?'全部文章':'All articles'}</a>
+        {group&&<a href={group.url}>{group.title}</a>}
+      </div>
       <h1 data-pagefind-meta="title">{post.title}</h1>
       <div class="post-meta" data-pagefind-ignore>
         <time datetime={post.date}>{post.date}</time>
@@ -36,8 +41,15 @@ const viewLabel=lang==='zh'?'阅读量':'Views'
             <circle cx="12" cy="12" r="3"/>
           </svg>
         </span>
+        <a href={about(lang)} rel="author">cnwenf</a>
+        {post.modified!==post.date&&<span>{zh?'更新于':'Updated'} <time datetime={post.modified}>{post.modified}</time></span>}
       </div>
       <Content/>
+      {(prev||next)&&<nav class="reading" aria-label={zh?'继续阅读':'Further reading'} data-pagefind-ignore>
+        {prev&&<a rel="prev" href={prev.url}><span>{zh?'上一篇':'Previous'}</span>{prev.title}</a>}
+        {next&&<a rel="next" href={next.url}><span>{zh?'下一篇':'Next'}</span>{next.title}</a>}
+        {related.map(p=><a href={p.url}><span>{zh?'相关文章':'Related'}</span>{p.title}</a>)}
+      </nav>}
     </article>
   </div>
   <script>

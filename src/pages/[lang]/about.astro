@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import {profiles,github,home,series} from '../../blog'
+export function getStaticPaths(){
+  return profiles.map(page=>({params:{lang:page.lang},props:{page}}))
+}
+const {page}=Astro.props
+const lang=page.lang,zh=lang==='zh'
+const sandbox=series.find(s=>s.lang===lang&&s.topic==='sandbox')
+---
+<Layout lang={lang} page={page}>
+  <section class="guide profile">
+    <a class="back" href={home(lang)}>← {zh?'全部文章':'All articles'}</a>
+    <h1>{page.title}</h1>
+    {zh?<Fragment>
+      <p>我是 <a href={github} rel="me">cnwenf</a>。这里记录我在做 AI 基础设施和分布式系统时遇到的工程问题。</p>
+      <p>开发 <a href="https://github.com/OpenSandbox-Labs/OpenSandbox">OpenSandbox</a> 时，我想知道，一台机器上跑着 100 个沙箱，怎么判断它们有没有共用同一页物理内存？把每个进程的内存用量加起来，答案可能差上好几倍。</p>
+      <p>我喜欢从这样一个问题出发，写一小段能跑的代码，跟着一次读写走进 Linux 内核，再回到实验里核对数字。这里的文章都有中英文版。</p>
+    </Fragment>:<Fragment>
+      <p>I'm <a href={github} rel="me">cnwenf</a>. I write about engineering problems I run into while building AI infrastructure and distributed systems.</p>
+      <p>While working on <a href="https://github.com/OpenSandbox-Labs/OpenSandbox">OpenSandbox</a>, I wanted to know how to tell whether 100 sandboxes on one machine shared the same physical page. Adding up their reported memory usage can count the same page many times.</p>
+      <p>I like to start with a small program, follow a read or write into the Linux kernel, then return to the experiment to check the numbers. I publish these notes in Chinese and English.</p>
+    </Fragment>}
+    {sandbox&&<a class="series-link" href={sandbox.url}>{sandbox.title} <span aria-hidden="true">→</span></a>}
+  </section>
+</Layout>

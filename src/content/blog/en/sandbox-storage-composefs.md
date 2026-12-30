@@ -1,7 +1,8 @@
 ---
 title: "How sandboxes share files across template images with Linux, EROFS and ComposeFS"
-description: "Follow a one-byte read through OverlayFS and the Linux page cache to see when sandboxes can share files on disk and pages in RAM."
+description: "Do 100 sandbox templates need 100 copies of Python? Trace a read through EROFS and ComposeFS to see how files are shared across layers and why a one-byte edit can cause a cache miss."
 date: "2026-12-29"
+updated: "2026-12-30"
 ---
 
 How many AI sandboxes can I fit on one physical server? While building [OpenSandbox](https://github.com/OpenSandbox-Labs/OpenSandbox), I kept coming back to a particular case. Imagine 100 different sandbox templates. Each ships the same Ubuntu files, Python runtime and PyTorch dependencies. Only a few dozen megabytes of application code vary from one template to the next.

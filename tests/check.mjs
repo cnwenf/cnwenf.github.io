@@ -1,5 +1,6 @@
 import {readFileSync, existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
+import './seo.mjs'
 const read=path=>readFileSync('dist/'+path,'utf8')
 function checkAppearance(html,path){
   assert(html.includes('<meta name="color-scheme" content="light dark"'),path)

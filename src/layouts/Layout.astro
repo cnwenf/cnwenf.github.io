@@ -2,16 +2,25 @@
 import '@fontsource-variable/inter'
 import '@fontsource/ibm-plex-mono/latin-400.css'
 import '../styles/blog.css'
-import {home,posts} from '../blog'
-const {lang,post}=Astro.props
+import {home,about,github,cover,homes,pages} from '../blog'
+const {lang}=Astro.props
+const page=Astro.props.page??homes.find(p=>p.lang===lang)
+const {kind,description,modified}=page
 const zh=lang==='zh', other=zh?'en':'zh'
-const label=zh?'工程笔记':'Engineering Notes'
 const appearance=zh?'外观':'Appearance'
-const title=(post?.title||label)+' · cnwenf'
-const description=post?.description||(zh?'cnwenf 的个人技术博客，记录 AI 基础设施、Linux 与分布式系统。':'Notes by cnwenf on AI infrastructure, Linux and distributed systems.')
-const canonical=new URL(Astro.url.pathname,Astro.site)
-const alternative=post?posts.find(p=>p.lang===other&&p.slug===post.slug)?.url:home(other)
-const schema=post?{'@type':'BlogPosting',headline:post.title,datePublished:post.date,description,url:canonical,author:{'@type':'Person',name:'cnwenf',url:'https://github.com/cnwenf'}}:{'@type':'Blog',name:title,url:canonical,description}
+const title=page.title+' · cnwenf'
+const absolute=(path:string)=>new URL(path,Astro.site).href
+const canonical=absolute(page.url)
+const image=absolute(cover(page))
+const alternative=pages.find(p=>p.lang===other&&p.kind===kind&&p.slug===page.slug)?.url
+const author={'@type':'Person',name:'cnwenf',url:absolute(about(lang)),sameAs:[github]}
+const schema={
+  url:canonical,description,image,inLanguage:zh?'zh-CN':'en',dateModified:modified,
+  ...(kind==='post'?{'@type':'BlogPosting',headline:page.title,datePublished:page.date,author,mainEntityOfPage:canonical}:
+      kind==='about'?{'@type':'ProfilePage',name:page.title,mainEntity:author}:
+      kind==='series'?{'@type':'CollectionPage',name:page.title,hasPart:page.items.map(p=>({'@type':'BlogPosting',headline:p.title,url:absolute(p.url)}))}:
+      {'@type':'WebSite',name:'cnwenf',alternateName:page.title,author})
+}
 ---
 <!doctype html>
 <html lang={zh?'zh-CN':'en'}>
@@ -30,7 +39,18 @@ const schema=post?{'@type':'BlogPosting',headline:post.title,datePublished:post.
   <meta name="description" content={description}/>
   <meta property="og:title" content={title}/>
   <meta property="og:description" content={description}/>
-  <meta property="og:type" content={post?'article':'website'}/>
+  <meta name="robots" content="max-image-preview:large"/>
+  <meta property="og:type" content={kind==='post'?'article':'website'}/>
+  <meta property="og:site_name" content="cnwenf"/>
+  <meta property="og:image" content={image}/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content={page.title}/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content={title}/>
+  <meta name="twitter:description" content={description}/>
+  <meta name="twitter:image" content={image}/>
+  <meta name="twitter:image:alt" content={page.title}/>
   <meta property="og:url" content={canonical}/>
   <link rel="canonical" href={canonical}/>
   <link rel="icon" href="/favicon.svg"/>
@@ -111,7 +131,10 @@ const schema=post?{'@type':'BlogPosting',headline:post.title,datePublished:post.
   </script>
   <main><slot/></main>
   <footer class="flex items-center justify-between">
-    <span>© {new Date().getFullYear()} cnwenf</span>
+    <div class="flex items-center gap-5">
+      <span>© {new Date().getFullYear()} cnwenf</span>
+      <a href={about(lang)}>{zh?'关于':'About'}</a>
+    </div>
     <a class="flex items-center gap-2" href={'/'+lang+'/rss.xml'}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle fill="currentColor" cx="2.5" cy="13.5" r=".8"/><path d="M2 8a6 6 0 0 1 6 6M2 2a12 12 0 0 1 12 12"/></svg>RSS</a>
   </footer>
 </body>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" width="440" height="320" fill="none">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".9" fill="#b9c7e3"/>
+    </pattern>
+    <g id="row" stroke="#3769db" stroke-width="1.6" fill="#fcfdff">
+      <rect x="68" width="60" height="48" rx="7"/>
+      <rect x="138" width="60" height="48" rx="7"/>
+      <rect x="208" width="130" height="48" rx="7" fill="#e5eeff"/>
+      <rect x="348" width="60" height="48" rx="7"/>
+    </g>
+    <path id="wires" d="M98 83v44m70-44v44m210-44v44" stroke="#6a8cd9" stroke-width="1.6" stroke-dasharray="3 3"/>
+  </defs>
+  <rect width="440" height="320" fill="url(#dots)"/>
+  <use href="#row" y="35"/><use href="#row" y="237"/>
+  <use href="#wires"/><use href="#wires" transform="translate(0 320) scale(1 -1)"/>
+  <rect x="208" y="237" width="130" height="48" rx="7" fill="#fff1e6" stroke="#ce6323" stroke-width="1.6"/>
+  <g stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#164ee5" d="M273 83c0 21-35 18-35 39m-5-5 5 6 5-6"/>
+    <path stroke="#ce6323" d="M273 237c0-21 35-18 35-39m-5 5 5-6 5 6"/>
+  </g>
+  <g stroke="#3769db" stroke-width="1.6" fill="#edf3ff">
+    <rect x="68" y="128" width="60" height="64" rx="8"/>
+    <rect x="138" y="128" width="60" height="64" rx="8"/>
+    <rect x="208" y="128" width="60" height="64" rx="8" fill="#245cff"/>
+    <rect x="278" y="128" width="60" height="64" rx="8" fill="#bb5118" stroke="#bb5118"/>
+    <rect x="348" y="128" width="60" height="64" rx="8"/>
+  </g>
+  <g fill="#1743b0" font-family="Notes" font-size="19" text-anchor="middle">
+    <text x="40" y="66">A</text><text x="40" y="268">B</text>
+    <text x="273" y="66">42</text><text x="273" y="268" fill="#aa420d">99</text>
+    <text x="98" y="167">P0</text><text x="168" y="167">P1</text>
+    <text x="238" y="167" fill="white">P2</text><text x="308" y="167" fill="white">P4</text>
+    <text x="378" y="167">P3</text>
+  </g>
+</svg>

@@ -1,8 +1,9 @@
 import rss from '@astrojs/rss'
-import {posts,home} from '../../blog'
-export function getStaticPaths(){return ['zh','en'].map(lang=>({params:{lang}}))}
+import {posts,homes} from '../../blog'
+export function getStaticPaths(){return homes.map(page=>({params:{lang:page.lang}}))}
 export function GET({params:{lang},site}){
-  return rss({site:new URL(home(lang),site),title:'cnwenf · '+(lang==='zh'?'工程笔记':'Engineering notes'),
-    description:'AI infrastructure, Linux & distributed systems',
+  const page=homes.find(p=>p.lang===lang)
+  return rss({site:new URL(page.url,site),title:'cnwenf · '+page.title,
+    description:page.description,
     items:posts.filter(p=>p.lang===lang).map(p=>({title:p.title,description:p.description,pubDate:new Date(p.date),link:p.url}))})
 }
