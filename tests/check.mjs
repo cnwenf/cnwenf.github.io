@@ -6,6 +6,12 @@ for(const [path,lang] of [['index.html','zh-CN'],['en/index.html','en']]){
   assert(html.includes('<html lang="'+lang+'"'))
   assert(html.includes('rel="canonical"'))
   assert(html.includes('hreflang="en"')&&html.includes('hreflang="zh-CN"'))
+  assert(!html.includes('id="page-views"'))
+  for(const [,link] of html.matchAll(/class="entry" href="([^"]+)"/g)){
+    const article=read(link.slice(1)+'index.html')
+    assert(article.includes('id="page-views" hidden'),link)
+    assert(article.includes('rel="canonical" href="https://cnwenf.github.io'+link+'"'),link)
+  }
   for(const [,link] of html.matchAll(/(?:href|src)="(\/[^"#]*)/g)){
     assert(existsSync('dist'+link),link)
   }

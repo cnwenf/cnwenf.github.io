@@ -12,6 +12,12 @@
 - 推送至 `main` 后 [Actions](https://github.com/cnwenf/cnwenf.github.io/actions) 自动构建并发布到 GitHub Pages。
 - 站点地图为 [sitemap-index.xml](https://cnwenf.github.io/sitemap-index.xml)。配置独立域名时一起更新 `astro.config.mjs`、`public/robots.txt` 和 Pages 域名。
 
+## 文章阅读量
+
+文章页在首次可见时向 [Vercount](https://www.vercount.one/) 发送一次公开的规范网址，按中英文版本分别累计浏览次数（PV）。刷新会再次计数，跳转章节不会。首页、RSS 和本地预览不计数。
+
+请求不带 Cookie、来源页、查询参数或锚点，不统计独立访客。服务端可以看到访问 IP。统计被拦截或超时时只显示日期，不重试。
+
 ## Publishing
 
 Use Node.js 24. Run `npm ci`, then `npm run dev`. Run `npm run build` and `npm run preview` to test full-text search. Add Markdown under `src/content/blog/en/` or `zh/`. Use the same slug for translations and supply a title, description and quoted ISO date in front matter. A push to main deploys the site. All repository files, including drafts, are public.
