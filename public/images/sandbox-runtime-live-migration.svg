@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="320" viewBox="0 0 440 320" fill="none">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".9" fill="#b9c7e3"/>
+    </pattern>
+    <g id="host">
+      <rect width="134" height="164" rx="14" stroke-width="2" fill="white"/>
+      <path d="M0 36H134M0 119H134" stroke-width="1.5"/>
+      <g fill="currentColor" stroke="none">
+        <circle cx="15" cy="18" r="3"/><circle cx="26" cy="18" r="3"/><circle cx="37" cy="18" r="3"/>
+        <path d="M16 141h102" stroke="currentColor" stroke-width="12" stroke-dasharray="10 5"/>
+      </g>
+    </g>
+    <path id="arrow" d="M162 0H277m-8-8 8 8-8 8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect id="page" width="10" height="14" rx="2"/>
+  </defs>
+  <rect width="440" height="320" fill="url(#dots)"/>
+  <use href="#host" x="19" y="78" color="#295ac7" stroke="#295ac7"/>
+  <use href="#host" x="287" y="78" color="#164ee5" stroke="#164ee5"/>
+  <g font-family="Notes" text-anchor="middle" fill="#1743b0">
+    <text x="133" y="103" font-size="18">A</text>
+    <text x="401" y="103" font-size="18">B</text>
+    <text x="86" y="168" font-size="33">3600</text>
+    <text x="354" y="168" font-size="33">3601</text>
+  </g>
+  <g fill="#4778e5">
+    <use href="#arrow" y="118" stroke="#4778e5"/>
+    <use href="#arrow" y="166" stroke="#4778e5"/>
+    <use href="#page" x="164" y="96"/><use href="#page" x="178" y="96"/>
+    <use href="#page" x="192" y="96"/><use href="#page" x="206" y="96"/>
+    <use href="#page" x="220" y="96"/><use href="#page" x="234" y="96"/>
+    <use href="#page" x="248" y="96"/><use href="#page" x="262" y="96"/>
+    <use href="#page" x="206" y="144"/><use href="#page" x="220" y="144"/>
+  </g>
+  <use href="#arrow" y="214" stroke="#bd510a"/>
+  <use href="#page" x="213" y="192" fill="#bd510a"/>
+</svg>
