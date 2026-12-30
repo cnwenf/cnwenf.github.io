@@ -30,7 +30,7 @@ export const series=languages.flatMap(lang=>Object.entries(topics).map(([topic,l
 export const profiles=languages.map(lang=>({
   lang,kind:'about',slug:'about',url:about(lang),modified:'2026-12-30',
   title:lang==='zh'?'关于 cnwenf':'About cnwenf',
-  description:lang==='zh'?'cnwenf 的工程笔记，记录开发 OpenSandbox 时遇到的 Linux 存储、内存和进程隔离问题。':'Engineering notes by cnwenf on Linux storage, memory and process isolation while building OpenSandbox.'
+  description:lang==='zh'?'程序员、投资者、儿子、父亲。':'Programmer, investor, son, and father.'
 }))
 export const homes=languages.map(lang=>({
   lang,kind:'home',slug:'index',url:home(lang),modified:latest(posts.filter(p=>p.lang===lang)),
