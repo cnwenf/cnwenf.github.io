@@ -1,6 +1,6 @@
 ---
-title: "How AI sandboxes share files across template images with Linux, EROFS and ComposeFS"
-description: "Follow a one-byte read through OverlayFS and the Linux page cache to see when AI sandboxes can share files on disk and pages in RAM."
+title: "How sandboxes share files across template images with Linux, EROFS and ComposeFS"
+description: "Follow a one-byte read through OverlayFS and the Linux page cache to see when sandboxes can share files on disk and pages in RAM."
 date: "2026-12-29"
 ---
 

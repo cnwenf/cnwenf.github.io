@@ -1,6 +1,6 @@
 ---
-title: "How AI sandboxes share memory: From Linux virtual memory to copy-on-write"
-description: "Do 100 AI sandboxes running the same Python model need 100 copies in RAM? Follow one byte through Linux page tables, mmap, copy-on-write and memory snapshots."
+title: "How sandboxes share memory: From Linux virtual memory to copy-on-write"
+description: "Do 100 sandboxes running the same Python model need 100 copies in RAM? Follow one byte through Linux page tables, mmap, copy-on-write and memory snapshots."
 date: "2026-12-30"
 ---
 

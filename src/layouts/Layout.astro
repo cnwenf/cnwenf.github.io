@@ -6,6 +6,7 @@ import {home,posts} from '../blog'
 const {lang,post}=Astro.props
 const zh=lang==='zh', other=zh?'en':'zh'
 const label=zh?'工程笔记':'Engineering Notes'
+const appearance=zh?'外观':'Appearance'
 const title=(post?.title||label)+' · cnwenf'
 const description=post?.description||(zh?'cnwenf 的个人技术博客，记录 AI 基础设施、Linux 与分布式系统。':'Notes by cnwenf on AI infrastructure, Linux and distributed systems.')
 const canonical=new URL(Astro.url.pathname,Astro.site)
@@ -17,6 +18,13 @@ const schema=post?{'@type':'BlogPosting',headline:post.title,datePublished:post.
 <head>
   <meta charset="utf-8"/>
   <meta name="color-scheme" content="light dark"/>
+  <script is:inline>
+    // 首次绘制前恢复选择，避免深浅色切换时闪屏。禁用本地存储时只影响记忆功能。
+    try {
+      const saved = localStorage.getItem('cnwenf-theme')
+      if (saved) document.documentElement.dataset.theme = saved
+    } catch {}
+  </script>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>{title}</title>
   <meta name="description" content={description}/>
@@ -38,8 +46,69 @@ const schema=post?{'@type':'BlogPosting',headline:post.title,datePublished:post.
       <a href={home(lang)+'#posts'}>{zh?'文章':'Articles'}</a>
       <a href="https://github.com/cnwenf">GitHub <span aria-hidden="true">↗</span></a>
       <a class="language" lang={zh?'en':'zh-CN'} href={alternative||home(other)}>{zh?'English':'中文'}</a>
+      <details class="appearance" hidden>
+        <summary aria-label={appearance} title={appearance}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+            <path class="moon" d="M20.5 14.2A9 9 0 0 1 9.8 3.5a9 9 0 1 0 10.7 10.7Z"/>
+          </svg>
+        </summary>
+        <div role="group" aria-label={appearance}>
+          <button type="button" value="system">{zh?'跟随浏览器':'Use browser setting'}</button>
+          <button type="button" value="light">{zh?'浅色':'Light'}</button>
+          <button type="button" value="dark">{zh?'深色':'Dark'}</button>
+        </div>
+      </details>
     </nav>
   </header>
+  <script is:inline>
+    (() => {
+      const picker = document.querySelector('.appearance')
+      const trigger = picker.querySelector('summary')
+      const buttons = picker.querySelectorAll('button')
+      const root = document.documentElement
+      function apply(theme) {
+        // 清除手动选择后重新交给浏览器，系统切换外观时无需刷新。
+        if (theme === 'light' || theme === 'dark') root.dataset.theme = theme
+        else delete root.dataset.theme
+        for (const button of buttons) {
+          button.setAttribute('aria-pressed', String(button.value === (root.dataset.theme || 'system')))
+        }
+      }
+      function close() {
+        picker.open = false
+        trigger.focus({preventScroll:true})
+      }
+      apply(root.dataset.theme)
+      picker.hidden = false
+      for (const button of buttons) button.onclick = () => {
+        apply(button.value)
+        close()
+        try {
+          if (button.value === 'system') localStorage.removeItem('cnwenf-theme')
+          else localStorage.setItem('cnwenf-theme', button.value)
+        } catch {}
+      }
+      document.addEventListener('click', e => {
+        if (!picker.contains(e.target)) picker.open = false
+      })
+      picker.addEventListener('focusout', e => {
+        if (e.relatedTarget && !picker.contains(e.relatedTarget)) picker.open = false
+      })
+      picker.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && picker.open) close()
+      })
+      // 前进或后退可能直接恢复旧页面，也要同步其他页面上做出的选择。
+      window.addEventListener('pageshow', e => {
+        if (e.persisted) {
+          try { apply(localStorage.getItem('cnwenf-theme')) } catch {}
+        }
+      })
+      window.addEventListener('storage', e => {
+        if (e.key === 'cnwenf-theme' || e.key === null) apply(e.newValue)
+      })
+    })()
+  </script>
   <main><slot/></main>
   <footer class="flex items-center justify-between">
     <span>© {new Date().getFullYear()} cnwenf</span>

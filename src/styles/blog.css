@@ -1,21 +1,19 @@
 @import "tailwindcss";
-/* 正文、表单和两篇文章的交互图共用浏览器的颜色偏好。 */
+/* color-scheme 统一控制正文、原生控件、代码高亮及外部 SVG 的配色。 */
 :root{
  color-scheme:light dark;
- --canvas:#fcfdff;--surface:white;--ink:#14203b;--muted:#56657e;--line:#dce2ec;
- --accent:#164ee5;--inline:#edf2fb;--panel:#f4f7ff;--control-line:#b0bfda;
- --file-fill:#dbe8ff;--copy-fill:#ffe4cb;--copy:#ae4f0e;--rail:#7888a4;
+ --canvas:light-dark(#fcfdff,#111419);--surface:light-dark(white,#1c222c);
+ --ink:light-dark(#14203b,#e5eaf2);--muted:light-dark(#56657e,#a6b2c5);
+ --line:light-dark(#dce2ec,#333c49);--accent:light-dark(#164ee5,#8fb5ff);
+ --inline:light-dark(#edf2fb,#232d3e);--panel:light-dark(#f4f7ff,#171e29);
+ --control-line:light-dark(#b0bfda,#53637c);--rail:light-dark(#7888a4,#8599b8);
+ --file-fill:light-dark(#dbe8ff,#233d64);--copy-fill:light-dark(#ffe4cb,#51331f);
+ --copy:light-dark(#ae4f0e,#ffb578);
  --mono:'IBM Plex Mono',monospace
 }
-.astro-code,.astro-code span{color:var(--shiki-light)}
-@media (prefers-color-scheme:dark){
- :root{
-  --canvas:#111419;--surface:#1c222c;--ink:#e5eaf2;--muted:#a6b2c5;--line:#333c49;
-  --accent:#8fb5ff;--inline:#232d3e;--panel:#171e29;--control-line:#53637c;
-  --file-fill:#233d64;--copy-fill:#51331f;--copy:#ffb578;--rail:#8599b8
- }
- .astro-code,.astro-code span{color:var(--shiki-dark)}
-}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+.astro-code,.astro-code span{color:light-dark(var(--shiki-light),var(--shiki-dark))}
 body{color:var(--ink);background:var(--canvas);margin:auto;width:min(1072px,89%);min-height:100svh;display:flex;flex-direction:column;font:16px/1.6 'Inter Variable','PingFang SC','Microsoft YaHei',sans-serif}
 main{flex:1}
 a:hover{color:var(--accent)}
@@ -23,6 +21,16 @@ header{height:86px;border-bottom:1px solid var(--line)}
 .brand{font-weight:750;font-size:23px;letter-spacing:-.05em}
 nav{font-size:14px;font-weight:500}
 .language{border-left:1px solid var(--line);padding-left:22px}
+.appearance{position:relative;margin:0 -8px 0 -12px}
+.appearance summary{display:grid;place-items:center;cursor:pointer;width:36px;height:36px;list-style:none;border-radius:9px}
+.appearance summary::-webkit-details-marker{display:none}
+.appearance .sun{stroke:light-dark(currentColor,transparent)}
+.appearance .moon{stroke:light-dark(transparent,currentColor)}
+.appearance summary:hover,.appearance[open] summary,.appearance button:hover{background:var(--inline)}
+.appearance div{position:absolute;right:0;top:calc(100% + 8px);z-index:3;width:max-content;min-width:148px;padding:5px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 8px 28px #0002}
+.appearance button{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding:8px 10px;cursor:pointer;border-radius:7px}
+.appearance button[aria-pressed=true]{color:var(--accent);font-weight:600}
+.appearance button[aria-pressed=true]::after{content:"";width:6px;height:11px;margin-right:3px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:translateY(-1px) rotate(45deg)}
 .hero{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:18px;padding:54px 0 65px}
 .hero img{justify-self:end}
 .eyebrow,time,.post-meta,footer,small,kbd{font:400 13px/1.6 var(--mono);color:var(--muted)}
@@ -60,12 +68,16 @@ article table{display:block;overflow:auto}
 article td,article th{padding:8px 14px;border:1px solid var(--line)}
 @media(max-width:740px){
  header{height:72px}.brand{font-size:19px}.brand img{width:27px}nav{font-size:13px;gap:14px}.language{padding-left:14px}
+ .appearance{margin-left:-6px}
  .hero{display:flex;flex-direction:column;align-items:start;padding:46px 0 33px}
  .hero img{width:76%;max-width:320px;align-self:center}
  .intro{font-size:16px}.eyebrow{font-size:11px}h1{margin:14px 0}
  .entry{grid-template-columns:1fr auto}.entry time{grid-column:1/-1}
  h2{font-size:21px}input{width:100px}kbd{display:none}
  .empty{padding:44px 0}article{font-size:16px}
+}
+@media(max-width:370px){
+ header nav{gap:9px}.language{padding-left:9px}.brand{gap:6px}header nav a span{display:none}
 }
 
 .with-toc{display:grid;grid-template-columns:minmax(0,730px) minmax(230px,1fr);gap:clamp(36px,6vw,78px);align-items:start;margin:60px 0}

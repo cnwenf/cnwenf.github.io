@@ -1,6 +1,6 @@
 ---
-title: "深入理解 AI 沙箱内存共享：从 Linux 虚拟内存到 Copy-on-Write"
-description: "100 个 AI 沙箱都加载同一份模型，要消耗 100 份物理内存吗？跟着一次读写，理解 Linux 页表、缺页异常、mmap、写时复制与内存快照。"
+title: "深入理解沙箱内存共享：从 Linux 虚拟内存到 Copy-on-Write"
+description: "100 个沙箱都加载同一份模型，要消耗 100 份物理内存吗？跟着一次读写，理解 Linux 页表、缺页异常、mmap、写时复制与内存快照。"
 date: "2026-12-30"
 ---
 
